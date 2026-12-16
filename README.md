@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [HuffPost Article API](#huffpost-article-api) | `/v2/huffpost/article` | 1 | Read one HuffPost story |
-| [HuffPost Search API](#huffpost-search-api) | `/v2/huffpost/search` | 1 | List HuffPost stories from the front page or a keyword. |
+| [HuffPost Article API](#huffpost-article-api) | `/v2/huffpost/article` | 100 | Read one HuffPost story |
+| [HuffPost Search API](#huffpost-search-api) | `/v2/huffpost/search` | 100 | List HuffPost stories from the front page or a keyword. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one HuffPost story: headline, byline, timestamps, and paragraphs.
 
-`GET | POST https://api.piloterr.com/v2/huffpost/article` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/huffpost/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -158,7 +158,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List HuffPost stories from the front page or a keyword.
 
-`GET | POST https://api.piloterr.com/v2/huffpost/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/huffpost/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -312,7 +312,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/huffpost/article` **1**, `/v2/huffpost/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/huffpost/article` **100**, `/v2/huffpost/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the HuffPost API return?
 
