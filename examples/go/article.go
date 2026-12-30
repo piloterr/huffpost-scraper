@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_l_695d5381e4b0b1914ed1ce5b/liveblog_6ace7c52e4b0649434791616")
+	params.Set("query", "https://www.huffpost.com/entry/bemotrizinol-sunscreens-fda-ud_l_6b2049f0e4b0a3b641e953fe")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/huffpost/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

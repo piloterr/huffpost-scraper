@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_l_695d5381e4b0b1914ed1ce5b/liveblog_6ace7c52e4b0649434791616");
+        String query = "query=" + enc("https://www.huffpost.com/entry/bemotrizinol-sunscreens-fda-ud_l_6b2049f0e4b0a3b641e953fe");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/huffpost/article?" + query))

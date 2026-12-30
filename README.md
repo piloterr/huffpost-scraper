@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="HuffPost Scraper API by Piloterr – scrape HuffPost data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=huffpost-scraper"><img src="images/banner.png" alt="HuffPost Scraper API by Piloterr – scrape HuffPost data as JSON" width="100%"></a>
 </p>
 
 # HuffPost Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=huffpost-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr HuffPost Scraper API** lets you extract public data from HuffPost as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **HuffPost Article API** — Read one HuffPost story: headline, byline, timestamps, and paragraphs.
-- **HuffPost Search API** — List HuffPost stories from the front page or a keyword.
+- **HuffPost Article API** — Get the headline, authors, publication dates, section, main image and body paragraphs of a HuffPost article from its URL, as structured JSON.
+- **HuffPost Search API** — List HuffPost stories from the front page, or filter the front-page headlines by keyword, and get each title, link and image as JSON.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [HuffPost Article API](#huffpost-article-api) | `/v2/huffpost/article` | 100 | Read one HuffPost story |
-| [HuffPost Search API](#huffpost-search-api) | `/v2/huffpost/search` | 100 | List HuffPost stories from the front page or a keyword. |
+| [HuffPost Article API](#huffpost-article-api) | `/v2/huffpost/article` | 100 | Get the headline, authors, publication dates, section, main image and body paragraphs of a HuffPost article from its URL, as structured JSON. |
+| [HuffPost Search API](#huffpost-search-api) | `/v2/huffpost/search` | 100 | List HuffPost stories from the front page, or filter the front-page headlines by keyword, and get each title, link and image as JSON. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=huffpost-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## HuffPost Article API
 
-Read one HuffPost story: headline, byline, timestamps, and paragraphs.
+Get the headline, authors, publication dates, section, main image and body paragraphs of a HuffPost article from its URL, as structured JSON.
 
 `GET | POST https://api.piloterr.com/v2/huffpost/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one HuffPost story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | HuffPost article URL. |
+| `query` | string | ✅ | URL of a huffpost.com article, or its path starting with a slash. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/huffpost/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_l_695d5381e4b0b1914ed1ce5b/liveblog_6ace7c52e4b0649434791616",
+        "query": "https://www.huffpost.com/entry/bemotrizinol-sunscreens-fda-ud_l_6b2049f0e4b0a3b641e953fe",
     },
     timeout=120,
 )
@@ -88,12 +88,13 @@ type HuffpostArticle = {
   section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_l_695d5381e4b0b1914ed1ce5b/liveblog_6ace7c52e4b0649434791616",
+  "query": "https://www.huffpost.com/entry/bemotrizinol-sunscreens-fda-ud_l_6b2049f0e4b0a3b641e953fe",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/huffpost/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/huffpost/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_l_695d5381e4b0b1914ed1ce5b/liveblog_6ace7c52e4b0649434791616"}
+{"query": "https://www.huffpost.com/entry/bemotrizinol-sunscreens-fda-ud_l_6b2049f0e4b0a3b641e953fe"}
 ```
 </details>
 
@@ -124,20 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_l_695d5381e4b0b1914ed1ce5b/liveblog_6ace7c52e4b0649434791616",
-  "title": "2026 TV Shows, Movies And Awards: What You Need To Know",
+  "url": "https://www.huffpost.com/entry/bemotrizinol-sunscreens-fda-ud_l_6b2049f0e4b0a3b641e953fe",
+  "title": "The Sunscreen You Can Buy In The U.S. Just Got A LOT Better — Here's Why Derms Love It",
   "authors": [
-    "example",
     "example"
   ],
-  "section": "Entertainment",
-  "image_url": "https://img.huffingtonpost.com/asset/6ac92fc21c0000f2c0960efe.jpeg?cache=FX99nEHYHs&ops=1778_1000",
+  "section": "Shopping",
+  "image_url": "https://img.huffingtonpost.com/asset/6ad654871c0000646c265b3a.jpg?cache=ZHu89oAJ4E&ops=1778_1000",
   "paragraphs": [
-    "Welcome to our 2026 coverage of new films, television shows, music and the pop culture that we are all obsessing over.",
-    "In this live blog, we’ll cover everything related to awards season, from the Golden Globes to the Grammys to the Oscars. We will also tal…"
+    "Countless dermatologists will tell you sun protection is a non-negotiable in any skin care routine, and it’s your best defense against sk…",
+    "“What makes it exciting is how much it does in a single ingredient,” said Dr. Christina Marcelus, a New York-based board-certified dermat…"
   ],
-  "description": "There's a whole new slate of TV series and movies to get into in 2026.",
-  "published_at": "2026-01-08T18:57:33Z"
+  "updated_at": "2026-12-27T13:36:58Z",
+  "description": "“What makes it exciting is how much it does in a single ingredient,” a dermatologist said.",
+  "published_at": "2026-12-27T11:00:17Z"
 }
 ```
 
@@ -145,18 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names credited on the article. |
+| `section` | string | Section of the publication. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text, one string per paragraph. |
+| `updated_at` | string | Last update time, as published by the source. |
+| `description` | string | Short summary published with the article. |
+| `published_at` | string | Publication time, as published by the source. |
 
 ## HuffPost Search API
 
-List HuffPost stories from the front page or a keyword.
+List HuffPost stories from the front page, or filter the front-page headlines by keyword, and get each title, link and image as JSON.
 
 `GET | POST https://api.piloterr.com/v2/huffpost/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -164,8 +166,8 @@ List HuffPost stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a HuffPost URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword filtering the front-page headlines, a huffpost.com URL, or empty for the front page. |
+| `page` | number | — | Result page, starting at 1, with 20 stories per page. |
 
 ### Python example
 
@@ -178,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/huffpost/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.huffpost.com",
+        "query": "netflix",
     },
     timeout=120,
 )
@@ -207,7 +209,7 @@ type HuffpostSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.huffpost.com",
+  "query": "netflix",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/huffpost/search?${params}`, {
@@ -228,7 +230,7 @@ POST https://api.piloterr.com/v2/huffpost/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.huffpost.com"}
+{"query": "netflix"}
 ```
 </details>
 
@@ -240,9 +242,14 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_l_695d5381e4b0b1914ed1ce5b/liveblog_6ace7c52e4b0649434791616",
-      "title": "2026 TV Shows, Movies And Awards: What You Need To Know",
-      "image_url": "https://img.huffingtonpost.com/asset/6ac92fc21c0000f2c0960efe.jpeg?cache=FX99nEHYHs&ops=1778_1000"
+      "url": "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_n_695d5381e4b0b1914ed1ce5b/liveblog_6aa46e15e4b09fd4319f088e",
+      "title": "These Hit Netflix Shows Are Losing Viewers — And The Reason Is Clear",
+      "image_url": "https://img.huffingtonpost.com/asset/6aa45db13c0000b18a4e6e7d.png?cache=BAR4mYOtGB&ops=400_225"
+    },
+    {
+      "url": "https://www.huffpost.com/entry/2026-tv-shows-movies-trailers_n_695d5381e4b0b1914ed1ce5b/liveblog_69ebb415e4b0d1d8ce940222",
+      "title": "‘The Pitt’ Star Reveals What Was Cut From Dr. Al-Hashimi’s Emotional Car Scene — And Now It Makes So Much More Sense",
+      "image_url": "https://img.huffingtonpost.com/asset/69ebb7371400003821ecb330.jpg?cache=6IO3wZZSrU&ops=320_180"
     }
   ],
   "pagination": {
@@ -259,11 +266,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories of the page: title, url and, when the link holds one, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (results returned), total_results, total_pages and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -297,7 +304,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — HuffPost plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — HuffPost plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=huffpost-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -313,7 +320,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/huffpost/article` **100**, `/v2/huffpost/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/huffpost/article` **100**, `/v2/huffpost/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=huffpost-scraper) for plans.
 
 ### What data does the HuffPost API return?
 
@@ -356,20 +363,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=huffpost-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=huffpost-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=huffpost-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=huffpost-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>HuffPost is a trademark of its respective owner. This repository is not affiliated with or endorsed by HuffPost. Examples are released under the MIT license.</sub>
